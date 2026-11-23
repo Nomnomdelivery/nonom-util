@@ -21,6 +21,7 @@ import 'package:nomnom_util/providers/cart.dart';
 import 'package:nomnom_util/providers/user_provider.dart';
 import 'package:nomnom_util/utils/color_pallete.dart';
 import 'package:nomnom_util/widgets/menu_details.dart';
+import 'package:nomnom_util/widgets/image_error_fallback.dart';
 
 class PopularCard extends StatelessWidget with ColorPalette {
   PopularCard({
@@ -110,6 +111,9 @@ class PopularCard extends StatelessWidget with ColorPalette {
                             width: width,
                             height: 160,
                             fit: BoxFit.cover,
+                            errorWidget: (_, _, _) => const ImageErrorFallback(
+                              icon: Icons.restaurant,
+                            ),
                           ),
                         ),
                         if (!item.isAvailable) ...{

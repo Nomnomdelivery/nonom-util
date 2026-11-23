@@ -7,6 +7,7 @@ import 'package:nomnom_util/extensions/string_capitalize.dart';
 import 'package:nomnom_util/models/menu/item_variation.dart';
 import 'package:nomnom_util/models/menu_variation.dart';
 import 'package:nomnom_util/utils/color_pallete.dart';
+import 'package:nomnom_util/widgets/image_error_fallback.dart';
 
 class VariationDisplay extends FormField<MenuVariation?> {
   VariationDisplay({
@@ -233,6 +234,8 @@ class _VariationItem extends StatelessWidget {
                             ? placeholderImage
                             : variation.photoUrl,
                         fit: BoxFit.cover,
+                        errorWidget: (_, _, _) =>
+                            const ImageErrorFallback(icon: Icons.restaurant),
                       ),
                     ),
                   ),

@@ -20,6 +20,7 @@ import 'package:nomnom_util/providers/cart.dart';
 import 'package:nomnom_util/providers/user_provider.dart';
 import 'package:nomnom_util/utils/color_pallete.dart';
 import 'package:nomnom_util/widgets/menu_details.dart';
+import 'package:nomnom_util/widgets/image_error_fallback.dart';
 
 class MenuCard extends StatefulWidget {
   const MenuCard({
@@ -163,6 +164,9 @@ class _MenuCardState extends State<MenuCard> with ColorPalette {
                           child: CachedNetworkImage(
                             imageUrl: widget.item.photoUrl,
                             fit: BoxFit.cover,
+                            errorWidget: (_, _, _) => const ImageErrorFallback(
+                              icon: Icons.restaurant,
+                            ),
                           ),
                         ),
                         if (!widget.item.isAvailable) ...{

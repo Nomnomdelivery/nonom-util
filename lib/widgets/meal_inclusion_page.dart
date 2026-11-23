@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:nomnom_util/extensions/string_capitalize.dart';
 import 'package:nomnom_util/models/menu/menu_item.dart';
 import 'package:nomnom_util/models/type_menu_item.dart';
+import 'package:nomnom_util/widgets/image_error_fallback.dart';
 
 class MealInclusionView extends StatelessWidget {
   const MealInclusionView({
@@ -56,6 +57,8 @@ class MealInclusionView extends StatelessWidget {
                         fit: BoxFit.cover,
                         width: optionHeight * 0.8,
                         height: optionHeight * 0.8,
+                        errorWidget: (_, _, _) =>
+                            const ImageErrorFallback(icon: Icons.restaurant),
                       ),
                     ),
                     const Spacer(),

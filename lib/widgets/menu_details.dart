@@ -35,6 +35,7 @@ import 'package:nomnom_util/widgets/meal_inclusion_page.dart';
 import 'package:nomnom_util/widgets/optional_category_display.dart';
 import 'package:nomnom_util/widgets/quantity_button.dart';
 import 'package:nomnom_util/widgets/variation_display.dart';
+import 'package:nomnom_util/widgets/image_error_fallback.dart';
 
 class MenuDetails extends ConsumerStatefulWidget {
   const MenuDetails({
@@ -965,18 +966,22 @@ class _MenuDetailsState extends ConsumerState<MenuDetails> with ColorPalette {
                                                   } else {
                                                     FlyToCartOverlay.showAnimation(
                                                       context: context,
-                                                      itemWidget:
-                                                          CachedNetworkImage(
-                                                            imageUrl:
-                                                                selectedVariant !=
-                                                                    null
-                                                                ? selectedVariant!
-                                                                      .photoUrl
-                                                                : widget
-                                                                      .item
-                                                                      .photoUrl,
-                                                            fit: BoxFit.cover,
-                                                          ),
+                                                      itemWidget: CachedNetworkImage(
+                                                        imageUrl:
+                                                            selectedVariant !=
+                                                                null
+                                                            ? selectedVariant!
+                                                                  .photoUrl
+                                                            : widget
+                                                                  .item
+                                                                  .photoUrl,
+                                                        fit: BoxFit.cover,
+                                                        errorWidget: (_, _, _) =>
+                                                            const ImageErrorFallback(
+                                                              icon: Icons
+                                                                  .restaurant,
+                                                            ),
+                                                      ),
                                                       cartButtonKey:
                                                           _cartButtonKey,
                                                       sourceKey:

@@ -23,6 +23,7 @@ import 'package:nomnom_util/providers/user_provider.dart';
 import 'package:nomnom_util/utils/color_pallete.dart';
 import 'package:nomnom_util/widgets/custom_loader.dart';
 import 'package:nomnom_util/widgets/menu_details.dart';
+import 'package:nomnom_util/widgets/image_error_fallback.dart';
 
 class BuildSearchByMenu extends StatelessWidget {
   const BuildSearchByMenu({
@@ -132,6 +133,8 @@ class BuildSearchByMenu extends StatelessWidget {
                       height: 60,
                       width: 60,
                       fit: BoxFit.cover,
+                      errorWidget: (_, _, _) =>
+                          const ImageErrorFallback(icon: Icons.restaurant),
                     ),
                   ),
                   title: Text(
